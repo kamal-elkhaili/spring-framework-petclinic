@@ -163,26 +163,26 @@ The following items should be installed in your system:
 
 | Java Config |   |
 |-------------|---|
-| Java config branch | Petclinic uses XML configuration by default. In case you'd like to use Java Config instead, there is a Java Config branch available [here](https://github.com/spring-petclinic/spring-framework-petclinic/tree/javaconfig) |
+| Java config | Petclinic is configured with Spring Java configuration only: see the [config package](src/main/java/org/springframework/samples/petclinic/config) and [PetclinicInitializer.java](src/main/java/org/springframework/samples/petclinic/PetclinicInitializer.java) |
 
 | Inside the 'Web' layer | Files |
 |------------------------|-------|
-| Spring MVC - XML integration | [mvc-view-config.xml](src/main/resources/spring/mvc-view-config.xml)  |
-| Spring MVC - ContentNegotiatingViewResolver| [mvc-view-config.xml](src/main/resources/spring/mvc-view-config.xml) |
+| Spring MVC - XML integration | [MvcViewConfig.java](src/main/java/org/springframework/samples/petclinic/config/MvcViewConfig.java)  |
+| Spring MVC - ContentNegotiatingViewResolver| [MvcViewConfig.java](src/main/java/org/springframework/samples/petclinic/config/MvcViewConfig.java) |
 | JSP custom tags | [WEB-INF/tags](src/main/webapp/WEB-INF/tags), [createOrUpdateOwnerForm.jsp](src/main/webapp/WEB-INF/jsp/owners/createOrUpdateOwnerForm.jsp)|
 | JavaScript dependencies | [JavaScript libraries are declared as webjars in the pom.xml](pom.xml) |
-| Static resources config | [Resource mapping in Spring configuration](/src/main/resources/spring/mvc-core-config.xml#L30) |
+| Static resources config | [Resource mapping in Spring configuration](src/main/java/org/springframework/samples/petclinic/config/MvcCoreConfig.java) |
 | Static resources usage | [htmlHeader.tag](src/main/webapp/WEB-INF/tags/htmlHeader.tag), [footer.tag](src/main/webapp/WEB-INF/tags/footer.tag) |
 | Thymeleaf | In the late 2016, the original [Spring Petclinic](https://github.com/spring-projects/spring-petclinic) has moved from JSP to Thymeleaf. |
 
 | 'Service' and 'Repository' layers | Files |
 |-----------------------------------|-------|
-| Transactions | [business-config.xml](src/main/resources/spring/business-config.xml), [ClinicServiceImpl.java](src/main/java/org/springframework/samples/petclinic/service/ClinicServiceImpl.java) |
-| Cache | [tools-config.xml](src/main/resources/spring/tools-config.xml), [ClinicServiceImpl.java](src/main/java/org/springframework/samples/petclinic/service/ClinicServiceImpl.java) |
-| Bean Profiles | [business-config.xml](src/main/resources/spring/business-config.xml), [ClinicServiceJdbcTests.java](src/test/java/org/springframework/samples/petclinic/service/ClinicServiceJdbcTests.java), [PetclinicInitializer.java](src/main/java/org/springframework/samples/petclinic/PetclinicInitializer.java) |
-| JDBC | [business-config.xml](src/main/resources/spring/business-config.xml), [jdbc folder](src/main/java/org/springframework/samples/petclinic/repository/jdbc) |
-| JPA | [business-config.xml](src/main/resources/spring/business-config.xml), [jpa folder](src/main/java/org/springframework/samples/petclinic/repository/jpa) |
-| Spring Data JPA | [business-config.xml](src/main/resources/spring/business-config.xml), [springdatajpa folder](src/main/java/org/springframework/samples/petclinic/repository/springdatajpa) |
+| Transactions | [BusinessConfig.java](src/main/java/org/springframework/samples/petclinic/config/BusinessConfig.java), [ClinicServiceImpl.java](src/main/java/org/springframework/samples/petclinic/service/ClinicServiceImpl.java) |
+| Cache | [ToolsConfig.java](src/main/java/org/springframework/samples/petclinic/config/ToolsConfig.java), [ClinicServiceImpl.java](src/main/java/org/springframework/samples/petclinic/service/ClinicServiceImpl.java) |
+| Bean Profiles | [BusinessConfig.java](src/main/java/org/springframework/samples/petclinic/config/BusinessConfig.java), [ClinicServiceJdbcTests.java](src/test/java/org/springframework/samples/petclinic/service/ClinicServiceJdbcTests.java), [PetclinicInitializer.java](src/main/java/org/springframework/samples/petclinic/PetclinicInitializer.java) |
+| JDBC | [JdbcConfig.java](src/main/java/org/springframework/samples/petclinic/config/JdbcConfig.java), [jdbc folder](src/main/java/org/springframework/samples/petclinic/repository/jdbc) |
+| JPA | [JpaConfig.java](src/main/java/org/springframework/samples/petclinic/config/JpaConfig.java), [jpa folder](src/main/java/org/springframework/samples/petclinic/repository/jpa) |
+| Spring Data JPA | [SpringDataJpaConfig.java](src/main/java/org/springframework/samples/petclinic/config/SpringDataJpaConfig.java), [springdatajpa folder](src/main/java/org/springframework/samples/petclinic/repository/springdatajpa) |
 
 
 ## Publishing a Docker image
